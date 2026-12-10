@@ -169,6 +169,7 @@ MINIO_API_ODIRECT                         (boolean)   set to enable or disable O
 MINIO_API_ROOT_ACCESS                     (boolean)   turn 'off' root credential access for all API calls including s3, admin operations (default: 'on')
 MINIO_API_SYNC_EVENTS                     (boolean)   set to enable synchronous bucket notifications (default: 'off')
 MINIO_API_OBJECT_MAX_VERSIONS             (number)    set max allowed number of versions per object (default: '9223372036854775807')
+MINIO_API_PRESIGN_MAX_EXPIRY              (duration)  set the longest expiry allowed for presigned URLs (default: '168h')
 ```
 
 #### Notifications
