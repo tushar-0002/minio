@@ -18,6 +18,7 @@
 package api
 
 import (
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -35,6 +36,11 @@ func presignKVS(value string) config.KVS {
 }
 
 func TestLookupConfigPresignMaxExpiry(t *testing.T) {
+	// The environment variable overrides the config value, so clear it here.
+	// t.Setenv restores the caller's value when the test ends.
+	t.Setenv(EnvAPIPresignMaxExpiry, "")
+	os.Unsetenv(EnvAPIPresignMaxExpiry)
+
 	cases := []struct {
 		name  string
 		value string

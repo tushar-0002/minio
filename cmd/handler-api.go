@@ -428,7 +428,7 @@ func (t *apiConfig) getPresignMaxExpiry() time.Duration {
 	defer t.mu.RUnlock()
 
 	// A zero value means the api config has not been loaded yet.
-	if t.presignMaxExpiry <= 0 {
+	if t.presignMaxExpiry < 0 {
 		return api.MaxPresignExpiry
 	}
 	return t.presignMaxExpiry
