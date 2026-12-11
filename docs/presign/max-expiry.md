@@ -4,7 +4,7 @@
 
 MinIO rejects a presigned URL whose `X-Amz-Expires` is longer than 7 days
 (604800 seconds). The limit is hard-coded in `cmd/signature-v4-parser.go`.
-Some operators want a shorter limit, for example 1 hour, so that a leaked
+Some operators want a shorter limit, for example 1 hour, so a leaked
 link stops working quickly. Today they cannot set one.
 
 ## Goals
