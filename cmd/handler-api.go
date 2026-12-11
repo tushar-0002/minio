@@ -421,7 +421,8 @@ func (t *apiConfig) getObjectMaxVersions() int64 {
 	return t.objectMaxVersions
 }
 
-// getPresignMaxExpiry returns the longest expiry a presigned URL may have.
+// getPresignMaxExpiry returns the longest expiry a presigned URL may have,
+// or the 7-day default when none is configured.
 func (t *apiConfig) getPresignMaxExpiry() time.Duration {
 	t.mu.RLock()
 	defer t.mu.RUnlock()
