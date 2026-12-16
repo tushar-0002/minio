@@ -22,6 +22,7 @@ link stops working quickly. Today they cannot set one.
 **R1. Setting.** Add the `api` setting `presign_max_expiry` and the
 environment variable `MINIO_API_PRESIGN_MAX_EXPIRY`. The value is a Go
 duration such as `1h` or `72h`. The default is `168h` (7 days).
+For example: `mc admin config set myminio api presign_max_expiry=1h`.
 
 **R2. Allowed range.** The value must be between `1m` and `168h`, inclusive.
 A value outside this range is rejected when the configuration is loaded:
